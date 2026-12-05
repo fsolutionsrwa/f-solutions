@@ -10,10 +10,10 @@ export function ProductPage() {
   const { slug } = useParams();
   const { data: p, isLoading } = useCachedData(productBySlugQuery(slug ?? ""));
   const { data: animals = [] } = useCachedData(animalsQuery);
-  useSeo(
-    p?.name ?? "Product details",
-    "Product information and enquiries from F-Solutions Ltd, Kigali, Rwanda.",
-  );
+  const productDescription = p
+    ? `${p.short_description ?? p.name}${p.brand ? ` Brand: ${p.brand}.` : ""} Product information from F-Solutions Ltd, Kigali, Rwanda.`
+    : "Product information and enquiries from F-Solutions Ltd, Kigali, Rwanda.";
+  useSeo(p?.name ?? "Product details", productDescription, !isLoading && (!p || !p.published));
   if (isLoading) return <div className="container-site py-20 text-muted-foreground">Loading…</div>;
   if (!p || !p.published)
     return (
