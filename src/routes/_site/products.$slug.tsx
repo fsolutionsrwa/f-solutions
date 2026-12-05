@@ -36,12 +36,12 @@ export function ProductPage() {
         Back to {DIVISION_LABEL[p.division]}
       </Link>
       <div className="mt-6 grid gap-10 lg:grid-cols-2">
-        <div className="lux-card flex aspect-square items-center justify-center overflow-hidden rounded-2xl border border-border bg-muted [perspective:1000px]">
+        <div className="lux-card flex aspect-square items-center justify-center overflow-hidden rounded-2xl border border-border bg-muted perspective-[1000px]">
           {p.image_url ? (
             <img
               src={resolveProductImageUrl(p.image_url)}
               alt={p.name}
-              className="h-full w-full object-contain p-8 transition-transform duration-500 hover:scale-105 hover:rotate-1 [transform-style:preserve-3d]"
+              className="h-full w-full object-contain p-8 transition-transform duration-500 hover:scale-105 hover:rotate-1 transform-3d"
             />
           ) : (
             <Package className="size-20 text-muted-foreground/40" />
