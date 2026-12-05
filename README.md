@@ -419,7 +419,7 @@ Create a dedicated Our Partners section.
 
 The company document identifies the following partners:
 
-### DKT East Africa
+### DKT International
 
 Associated with sexual and reproductive health products and commodities.
 

@@ -31,17 +31,17 @@ export function Catalogue({
   const [animal, setAnimal] = useState(initialAnimal ?? "");
 
   const divCats = cats.filter((c) => c.division === division);
-  const brands = useMemo(
-    () => [...new Set(products.map((p) => p.brand).filter(Boolean))].sort() as string[],
-    [products],
-  );
   const activeCategory =
     division === "human_health"
-      ? (divCats.find((c) => c.id === category)?.id ??
-        divCats.find((c) => c.slug === "reproductive-health")?.id ??
-        divCats[0]?.id ??
-        "")
+      ? (divCats.find((c) => c.id === category || c.slug === category)?.id ?? "")
       : category;
+  const brands = useMemo(() => {
+    const categoryProducts =
+      division === "human_health" && activeCategory
+        ? products.filter((p) => p.category_id === activeCategory)
+        : products;
+    return [...new Set(categoryProducts.map((p) => p.brand).filter(Boolean))].sort() as string[];
+  }, [activeCategory, division, products]);
   const list = filterProducts(products, { q, category: activeCategory, brand, animal });
 
   return (
@@ -63,12 +63,30 @@ export function Catalogue({
             role="group"
             aria-label="Choose product category"
           >
+            <button
+              type="button"
+              aria-pressed={!activeCategory}
+              onClick={() => {
+                setCategory("");
+                setBrand("");
+              }}
+              className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${
+                !activeCategory
+                  ? "bg-primary text-primary-foreground"
+                  : "text-foreground hover:bg-accent"
+              }`}
+            >
+              All products
+            </button>
             {divCats.map((c) => (
               <button
                 key={c.id}
                 type="button"
                 aria-pressed={activeCategory === c.id}
-                onClick={() => setCategory(c.id)}
+                onClick={() => {
+                  setCategory(c.id);
+                  setBrand("");
+                }}
                 className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${
                   activeCategory === c.id
                     ? "bg-primary text-primary-foreground"

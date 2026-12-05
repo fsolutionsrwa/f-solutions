@@ -226,7 +226,7 @@ function ContactHero({ title, children }: { title: string; children?: ReactNode 
 
 /** PARTNERS — centered wordmark strip: names laid out like a logo carousel. */
 function PartnersHero({ title, children }: { title: string; children?: ReactNode }) {
-  const names = ["DKT East Africa", "ACON Laboratories", "WAFI", "Rwanda Diabetic Association"];
+  const names = ["DKT International", "ACON Laboratories", "WAFI", "Rwanda Diabetic Association"];
   return (
     <>
       <div className="partners-hero__rings" aria-hidden="true">

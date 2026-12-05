@@ -14,6 +14,17 @@ export type ProductWithRefs = Product & {
   product_animals: { animal_type_id: string }[];
 };
 
+export function normalizePartner(partner: SitePartner): SitePartner {
+  if (!/^dkt[\s-]*east[\s-]*africa(?:\b|$)/i.test(partner.name.trim())) return partner;
+  return {
+    ...partner,
+    name: "DKT International",
+    description:
+      partner.description?.replace(/DKT[\s-]*East[\s-]*Africa/gi, "DKT International") ??
+      partner.description,
+  };
+}
+
 export const DIVISION_LABEL: Record<string, string> = {
   human_health: "Human Health",
   agrovet: "Agrovet",
@@ -29,7 +40,7 @@ export const CONTENT_DEFAULTS: Record<string, string> = {
   company_intro:
     "F-Solutions Ltd is a Rwanda-based company specializing in the importation, and distribution of pharmaceutical equipments and agroveterinary products. We aim to improve access to quality human and agrovet health care products.",
   human_health_hero_intro:
-    "Pharmaceuticals, Sexual and Reproductive Health Products, Medical Devices, Diagnostics and Healthcare Supplies for Hospitals, Pharmacies, Clinics, Laboratories and Governmental or Non-Governmental Healthcare Institutions across Rwanda",
+    "Pharmaceuticals, Medical Devices, Diagnostics and Healthcare Supplies for Hospitals, Pharmacies, Clinics, Laboratories and Governmental or Non-Governmental Healthcare Institutions across Rwanda",
   agrovet_hero_intro:
     "Veterinary Medicines, Vaccines and Animal Nutrition Supporting Livestock Production",
   contact_email: "info@fsolutions.rw",
@@ -130,11 +141,12 @@ export const partnersQuery: CachedQuery<SitePartner[]> = {
       .order("sort_order")
       .abortSignal(signal);
     if (error) throw error;
-    const rdaIndex = data.findIndex(
+    const normalizedData = data.map(normalizePartner);
+    const rdaIndex = normalizedData.findIndex(
       (partner) => partner.name.trim().toLowerCase() === RDA_PARTNER_NAME.toLowerCase(),
     );
-    if (rdaIndex === -1) return [...data, RDA_PARTNER];
-    return data;
+    if (rdaIndex === -1) return [...normalizedData, RDA_PARTNER];
+    return normalizedData;
   },
 };
 

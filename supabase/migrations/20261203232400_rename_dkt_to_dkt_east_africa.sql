@@ -12,8 +12,8 @@ where lower(trim(brand)) = 'dkt international';
 
 update public.products
 set short_description = regexp_replace(short_description, '(?i)DKT International', 'DKT East Africa', 'g'),
-    details = regexp_replace(details, '(?i)DKT International', 'DKT East Africa', 'g'),
-    specifications = regexp_replace(specifications, '(?i)DKT International', 'DKT East Africa', 'g')
+details = regexp_replace(details, '(?i)DKT International', 'DKT East Africa', 'g'),
+specifications = regexp_replace(specifications, '(?i)DKT International', 'DKT East Africa', 'g')
 where short_description ~* 'DKT International'
    or details ~* 'DKT International'
    or specifications ~* 'DKT International';
