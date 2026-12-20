@@ -39,7 +39,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     image: irizaPortrait,
   },
   {
-    name: "Benda Clementine",
+    name: "Benda Clement",
     role: "Responsible Pharmacist",
     image: bendaPortrait,
   },
