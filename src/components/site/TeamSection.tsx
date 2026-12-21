@@ -24,7 +24,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     image: thomasPortrait,
   },
   {
-    name: "Dejen Weldu Weldeyohannes",
+    name: "Mr.Dejen Weldu Weldeyohannes",
     role: "CEO",
     image: dejenPortrait,
   },
